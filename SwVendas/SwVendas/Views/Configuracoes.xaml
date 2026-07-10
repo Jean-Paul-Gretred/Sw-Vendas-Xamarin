@@ -1,0 +1,137 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:d="http://xamarin.com/schemas/2014/forms/design"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             Title="Opções de Conexão"
+             x:Class="SwVendas.Configuracoes">
+
+    <ContentPage.Content>
+        <ScrollView>
+            <StackLayout Spacing="0">
+                <!--AREA DE IP-->
+                <StackLayout Orientation="Horizontal" HorizontalOptions="FillAndExpand">
+                    <Label Text="IP local do servidor" FontAttributes="Bold" FontSize="Medium" HorizontalOptions="Start" Margin="15,10,0,10" VerticalOptions="Center" />
+                    <Image  Scale="0.8" WidthRequest="35" HeightRequest="35" HorizontalOptions="EndAndExpand" VerticalOptions="Center" x:Name="info_IP_Button" Source="infooutline.png" Margin="10,0,20,0">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="Info_IP"></TapGestureRecognizer>
+                        </Image.GestureRecognizers>
+                    </Image>
+                </StackLayout>
+
+                <StackLayout Orientation="Horizontal" Margin="10,0" HorizontalOptions="Center">
+                    <Entry x:Name="lbl_ip_01" Placeholder="*" PlaceholderColor="#B9B9B9" WidthRequest="60" HorizontalTextAlignment="Center" Keyboard="Numeric"/>
+                    <Entry x:Name="lbl_ip_02" Placeholder="*" PlaceholderColor="#B9B9B9" WidthRequest="60" HorizontalTextAlignment="Center" Keyboard="Numeric"/>
+                    <Entry x:Name="lbl_ip_03" Placeholder="*" PlaceholderColor="#B9B9B9" WidthRequest="60" HorizontalTextAlignment="Center" Keyboard="Numeric"/>
+                    <Entry x:Name="lbl_ip_04" Placeholder="*" PlaceholderColor="#B9B9B9" WidthRequest="60" HorizontalTextAlignment="Center" Keyboard="Numeric"/>
+
+
+                    <Switch x:Name="btn_ip_ativo" IsToggled="false" Margin="15,0,0,0"  Toggled="btn_ip_ativo_Toggled"/>
+                </StackLayout>
+                <StackLayout Orientation="Horizontal" Margin="10,0" >
+                    <!--<Button x:Name="btn_salvar" Text="Salvar IP" Font="Large" BorderWidth="2" Padding="10" FontAttributes="Bold" CornerRadius="15" TextColor="White" BackgroundColor="#23118e" BorderColor="#FF020C" Scale="0.75" Clicked="SalvarIP"/>-->
+                    <Picker x:Name="pkLoja" Title="Selecione a Loja" Margin="0" IsVisible="false" TextColor="Black" FontSize="Small" HorizontalOptions="Start" SelectedIndexChanged="pkLoja_SelectedIndexChanged">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Montmor</x:String>
+                                <x:String>Araujo</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+                    <Button x:Name="btn_salvar" Text="Salvar IP" Font="Large" BorderWidth="2" Padding="10" FontAttributes="Bold" HorizontalOptions="CenterAndExpand" CornerRadius="15" TextColor="Black" BorderColor="#B6B6B6" BackgroundColor="#EEEEEE" Scale="0.75" Clicked="SalvarIP"/>
+                </StackLayout>
+
+                <BoxView BackgroundColor="Red" HeightRequest="1" />
+
+                <StackLayout Orientation="Vertical" HorizontalOptions="FillAndExpand" BackgroundColor="Aqua">
+                    <Label Text="Tabela de saída" FontAttributes="Bold" FontSize="Medium" HorizontalOptions="Center" Margin="0,10,0,0" VerticalOptions="Center" />
+
+                    <StackLayout Orientation="Horizontal" HorizontalOptions="FillAndExpand">
+                        <Label x:Name="lbl_saiTab" Text="Interno" FontSize="Medium" HorizontalOptions="Start" Margin="20,0,0,10" VerticalOptions="Center" TextColor="#23118e" />
+
+                        <Switch x:Name="swt_ProdutoInterno" IsToggled="true" Margin="0,0,20,0" HorizontalOptions="EndAndExpand" BackgroundColor="Aqua" Toggled="swt_ProdutoInterno_Toggled"/>
+                    </StackLayout>
+                </StackLayout>
+                <BoxView BackgroundColor="Red" HeightRequest="1" />
+                <StackLayout Orientation="Horizontal" BackgroundColor="DarkSeaGreen" Spacing="20" >
+                    <Label Text="Aparecer estoque zerado: " FontAttributes="Bold" FontSize="Medium" HorizontalOptions="CenterAndExpand" VerticalOptions="CenterAndExpand"/>
+                    <CheckBox x:Name="check_estoque" IsChecked="false" CheckedChanged="CheckBox_CheckedChanged" HorizontalOptions="CenterAndExpand"/>
+
+                    <Image  Scale="0.8" WidthRequest="35" HeightRequest="35" HorizontalOptions="EndAndExpand" VerticalOptions="Center"  Source="infooutline.png" Margin="10,0,20,0" >
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="Button_Clicked"></TapGestureRecognizer>
+                        </Image.GestureRecognizers>
+                    </Image>
+                </StackLayout>
+                <BoxView BackgroundColor="Red" HeightRequest="1" />
+                <StackLayout Orientation="Horizontal" BackgroundColor="DarkCyan" Spacing="10">
+                    <Picker x:Name="pkAtt" Title="Selecione a tabela:" ItemDisplayBinding="{Binding tabela}" Margin="0" TextColor="Black" HorizontalOptions="CenterAndExpand" FontSize="Medium" HorizontalTextAlignment="Center" Scale="0.9" />
+                    <Button x:Name="btn_Att" Text="Limpar tabela" FontSize="Small" BorderWidth="2" Padding="10" FontAttributes="Bold" HorizontalOptions="CenterAndExpand" CornerRadius="15" TextColor="Black" BorderColor="#B6B6B6" BackgroundColor="#EEEEEE" Scale="0.75" Clicked="btn_Att_Clicked"/>
+
+                    <Image  Scale="0.8" WidthRequest="35" HeightRequest="35" HorizontalOptions="EndAndExpand" VerticalOptions="Center"  Source="infooutline.png" Margin="3,0,3,0" >
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="TapGestureRecognizer_Tapped"></TapGestureRecognizer>
+                        </Image.GestureRecognizers>
+                    </Image>
+
+
+                </StackLayout>
+                
+                <!--AREA DE LOG-->
+                <Grid >
+                    <!-- Linhas -->
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="1"/>
+                    </Grid.RowDefinitions>
+                    <BoxView Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="7" BackgroundColor="Red"/>
+                </Grid>
+
+                <StackLayout Orientation="Horizontal" HorizontalOptions="FillAndExpand">
+                    <Label Text="Enviar problema" FontAttributes="Bold" FontSize="Medium" HorizontalOptions="Start" Margin="15,10,0,10" VerticalOptions="Center" />
+                    <Image  Scale="0.8" WidthRequest="35" HeightRequest="35" HorizontalOptions="EndAndExpand" VerticalOptions="Center" x:Name="info_Problema_Button" Source="infooutline.png" Margin="10,0,20,0">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="Info_Problema"></TapGestureRecognizer>
+                        </Image.GestureRecognizers>
+                    </Image>
+                </StackLayout>
+
+                <StackLayout Orientation="Vertical" Margin="10,0" HorizontalOptions="Center">
+                    <Editor x:Name="edt_msg_problema" Placeholder="Mensagem (OPCIONAL)" Margin="2" HorizontalOptions="Center" VerticalOptions="StartAndExpand" HeightRequest="110" WidthRequest="250" BackgroundColor="Bisque"/>
+                    <Button x:Name="btn_enviar_problema" Text="Enviar Problema" Font="Large" BorderWidth="2" Padding="10" FontAttributes="Bold" CornerRadius="15" TextColor="Black" BorderColor="#B6B6B6" BackgroundColor="#EEEEEE" Scale="0.75" Clicked="EnviarProblema"/>
+                </StackLayout>
+
+                <StackLayout Orientation="Horizontal" HorizontalOptions="FillAndExpand">
+                    <Label x:Name="lbl_status" Text="Status envio" FontAttributes="Bold" TextColor="Black" FontSize="Small" HorizontalOptions="Start" Margin="15,10,0,10" VerticalOptions="Center" />
+                </StackLayout>
+
+                <!--AREA DE TRANSPORTE-->
+                <Grid Margin="0,20,0,10" >
+                    <!-- Linhas -->
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="1"/>
+                    </Grid.RowDefinitions>
+                    <BoxView Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="7" BackgroundColor="Red"/>
+                </Grid>
+
+                <StackLayout Orientation="Horizontal" HorizontalOptions="FillAndExpand">
+                    <Label Text="Tempo do Transporte" FontAttributes="Bold" FontSize="Medium" HorizontalOptions="Start" Margin="15,10,0,10" VerticalOptions="Center" />
+                    <Image  Scale="0.8" WidthRequest="35" HeightRequest="35" HorizontalOptions="EndAndExpand" VerticalOptions="Center" x:Name="info_Tempo_Button" Source="infooutline.png" Margin="10,0,20,0">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="Info_Tempo"></TapGestureRecognizer>
+                        </Image.GestureRecognizers>
+                    </Image>
+                </StackLayout>
+
+                <!--TextColor="White" BackgroundColor="#23118e" BorderColor="#FF020C"-->
+                <StackLayout Orientation="Horizontal" Margin="10,0" >
+                       <Button Text="-" FontSize="30" BorderWidth="2" Padding="10" FontAttributes="Bold" CornerRadius="15" TextColor="Black" BorderColor="#B6B6B6" BackgroundColor="#EEEEEE" Scale="0.8" Clicked="Decrementar_Tempo"/>
+                    <Button Text="+" FontSize="30" BorderWidth="2" Padding="10" FontAttributes="Bold" CornerRadius="15" TextColor="Black" BorderColor="#B6B6B6" BackgroundColor="#EEEEEE" Scale="0.8" Clicked="Acrecentar_Tempo" />
+                    <Label x:Name="lbl_Tempo" Text="--" TextColor="Black" FontAttributes="Bold" FontSize="Large" HorizontalTextAlignment="End" HorizontalOptions="EndAndExpand" VerticalOptions="CenterAndExpand" VerticalTextAlignment="Center" />
+                </StackLayout>
+
+            </StackLayout>
+            
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

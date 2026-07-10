@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SwVendas.ListaProdutos"
+             Title="Produtos">
+    <ContentPage.Content>
+        <StackLayout>
+            <!--<Button FontSize="Small" Text="Cancelar" Clicked="Cancelar"/>-->
+            <Button Text="Cancelar" BorderWidth="2" FontAttributes="Bold" CornerRadius="15" TextColor="Black" FontSize="Small" BorderColor="#B6B6B6" BackgroundColor="#EEEEEE" Clicked="Cancelar"/>
+            
+            <ListView x:Name="listView" Margin="20" ItemSelected="OnListItemSelected">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <StackLayout Margin="0,4,4,0" BackgroundColor="LightBlue">
+                                <Label Margin="10,0,0,0" Text="{Binding PR_COD}" LineBreakMode="NoWrap" FontAttributes="Bold"/>
+                                <Label Margin="10,0,0,0" Text="{Binding PR_DESCRICAO}" LineBreakMode="NoWrap" FontSize="10"/>
+                                <!--<Image Source="check.png" HorizontalOptions="End" IsVisible="{Binding Done}" />-->
+                            </StackLayout>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+            <StackLayout Orientation="Horizontal" BackgroundColor="#23118e">
+                <Label x:Name="lbl_qtdProd" Text="" TextColor="White" HorizontalTextAlignment="Start" FontAttributes="Bold" FontSize="Small" Margin="5,0" HorizontalOptions="Start" VerticalTextAlignment="Center" VerticalOptions="CenterAndExpand"/>
+            </StackLayout>
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

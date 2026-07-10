@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+    <Shell xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:d="http://xamarin.com/schemas/2014/forms/design"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:pages="clr-namespace:SwVendas;assembly=SwVendas"
+             mc:Ignorable="d"
+             FlyoutBehavior="Flyout"             
+             x:Class="SwVendas.AppShell"                   
+             Shell.BackgroundColor="Black"
+            
+             Opacity="0.8">  
+
+
+    <Shell.FlyoutHeaderTemplate>
+        <DataTemplate>
+            <Grid  HeightRequest="180"  RowDefinitions="*,30">
+                <Image Aspect="AspectFit"
+                       x:Name="img_menu"
+                       Source="{Binding img_Empresa}"                      
+                       Grid.Row="0"
+                       BackgroundColor="White"
+                       />
+                <StackLayout Grid.Column="0"  Grid.Row="1" Orientation="Horizontal" HorizontalOptions="CenterAndExpand">
+                    <Image
+                    HeightRequest="30"
+                    WidthRequest="30"
+                    Source="perfil.png"                    
+                    />
+                    <Label
+                       x:Name="lbl_usuario"
+                       Text="{Binding usuario}"
+                       TextColor="Black"
+                       FontAttributes="Bold"
+                       FontSize="20"
+                        VerticalTextAlignment="Center"
+                       />
+                </StackLayout>
+            </Grid>
+        </DataTemplate>
+    </Shell.FlyoutHeaderTemplate>
+
+    <Shell.ItemTemplate>
+        <DataTemplate>
+            <Frame BorderColor="Black" >
+                <Grid   ColumnDefinitions="0.2*,0.8*"                   >
+                    <Image Source="{Binding FlyoutIcon}"
+                      Aspect="AspectFit"
+                       HeightRequest="50"
+                       WidthRequest="50"
+                       HorizontalOptions="Start"
+                       />
+                    <Label Grid.Column="1"                       
+                       Text="{Binding Title}"
+                       FontAttributes="Bold"
+                       VerticalTextAlignment="Center"
+                       FontSize="Large"
+                       TextColor="Black"
+                       />
+
+
+                </Grid>
+            </Frame>
+        </DataTemplate>
+    </Shell.ItemTemplate>
+
+
+    <FlyoutItem  Title="Pedidos"  x:Name="ShItem_HomePage" Icon="avaliacao.png" >
+        <ShellContent  ContentTemplate="{DataTemplate pages:HomePage}" />
+    </FlyoutItem>
+    <FlyoutItem Title="Clientes" x:Name="ShItem_ClientePage" Icon="Clientes.png" >
+        <ShellContent ContentTemplate="{DataTemplate pages:ListaCliente}" />
+    </FlyoutItem>
+    <FlyoutItem Title="Produtos" x:Name="ShItem_ProdutosPage" Icon="Produtos.png" >
+        <ShellContent ContentTemplate="{DataTemplate pages:ProdutosPage}" />
+    </FlyoutItem>
+    <FlyoutItem Title="Cadastrar Pedido" x:Name="ShItem_PedidosPage" Icon="Cad_pedido.png" >
+        <ShellContent ContentTemplate="{DataTemplate pages:PedidosPage}" />
+    </FlyoutItem>
+    <FlyoutItem Title="Transportar Dados" x:Name="ShItem_TransportarPage" Icon="Transporte.png" >
+        <ShellContent ContentTemplate="{DataTemplate pages:TransportarPage}" />
+    </FlyoutItem>
+    <FlyoutItem Title="Relatórios" IsVisible="False" x:Name="ShItem_RelatorioPage" Icon="relatorio.png" >
+        <ShellContent ContentTemplate="{DataTemplate pages:RelatorioPage}" />
+    </FlyoutItem>
+    <FlyoutItem Title="Configurações" x:Name="ShItem_ConfigPage" Icon="configuracoes.png" >
+        <ShellContent ContentTemplate="{DataTemplate pages:Configuracoes}" />
+    </FlyoutItem>
+    <FlyoutItem x:Name="Logout" Title="Logoff" Icon="logout.png">
+        <ShellContent ContentTemplate="{DataTemplate pages:Logout}" />
+    </FlyoutItem>    
+    <Shell.FlyoutFooterTemplate>
+        <DataTemplate>
+
+            <Grid  HeightRequest="60" BackgroundColor="#95adde"  ColumnDefinitions="0.25*,0.65*,0.1*"  >
+                
+                    <Image Aspect="Fill"                           
+                       Source="LogoNova.png"
+                       Grid.Column="0"
+                        Margin="3,6,3,2"/>
+                    <StackLayout Orientation="Vertical" Grid.Column="1" Spacing="-8"   VerticalOptions="CenterAndExpand"  >
+
+                    <Label Text=" Software Informática" TextColor="Blue" FontSize="20" HorizontalOptions="CenterAndExpand"   FontAttributes="Bold"   />
+                        <Label Text="(31) 3478-2200"
+                       TextColor="#eb101b"
+                       FontAttributes="Bold"
+                             HorizontalOptions="CenterAndExpand"               
+                       FontSize="20"
+                            
+                       />
+
+                    </StackLayout>
+                
+            </Grid>
+            
+        </DataTemplate>
+    </Shell.FlyoutFooterTemplate>
+</Shell>
+    
+    
+ 
+

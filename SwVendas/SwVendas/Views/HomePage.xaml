@@ -1,0 +1,199 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SwVendas.HomePage"
+             xmlns:sw1="clr-namespace:SwVendas.SwViews"
+             Title="Pedidos"
+             >
+
+    
+    
+    <ContentPage.Content>
+        <StackLayout>
+            <StackLayout>
+                <StackLayout Orientation="Horizontal">
+                    <Label x:Name="lbl_statusT" Text="--" HorizontalTextAlignment="Start" FontAttributes="Bold" FontSize="Small" Margin="5,0" HorizontalOptions="Start"/>
+                </StackLayout>
+                <StackLayout Orientation="Horizontal" HorizontalOptions="Center" VerticalOptions="Center" >
+                    <Grid>
+                        <Image x:Name="logoCliente" WidthRequest="200" HeightRequest="200" VerticalOptions="Center" HorizontalOptions="Center" Grid.Row="0" Grid.Column="0"/>
+                        
+                    </Grid>
+                </StackLayout>
+               
+
+                <!-- GRID NOME E SENHA VENDEDOR -->
+                <Grid >
+                    <!-- Colunas -->
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Linhas -->
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="50"/>
+                        <RowDefinition Height="50"/>
+                        <RowDefinition Height="1"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Código -->
+                    <Label x:Name="lbl_Teste" Grid.Row="0" Grid.Column="0" Text="Vendedor: " FontSize="Small" Margin="8,0,0,0"/>
+                    <Label x:Name="lbl_CodVendedor" Grid.Row="0" Grid.Column="1"  Text="--" FontSize="Small" TextColor="Black" HorizontalOptions="FillAndExpand" Margin="0"  />
+                    <StackLayout Orientation="Horizontal" Grid.Row="1" Grid.ColumnSpan="3" Spacing="3">
+                        <Label x:Name="lbl_saldoFinanceiro1"   Text="Saldo Financeiro:" FontSize="Small" HorizontalOptions="StartAndExpand" Margin="2"  />
+                        <Label x:Name="lbl_saldoFinanceiro"   Text="-----" FontSize="Small" TextColor="Black" HorizontalOptions="StartAndExpand" Margin="2"  />
+                        <Label x:Name="lbl_saldoSucata1" IsVisible="false"  Text="Saldo Sucata:" FontSize="Small"  HorizontalOptions="EndAndExpand" Margin="2"  />
+                        <Label x:Name="lbl_saldoSucata" IsVisible="false"  Text="-----" FontSize="Small" TextColor="Black" HorizontalOptions="EndAndExpand" Margin="2"  />
+
+                    </StackLayout>
+                    <!-- Repartir conteudo com cor -->
+                    <BoxView Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="7" BackgroundColor="Blue"/>
+                    <BoxView Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="8" BackgroundColor="Blue"/>
+                </Grid>
+
+                <!-- GRID BUSCA -->
+                <Grid >
+                    <!-- Colunas -->
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Linhas -->
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="1"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Código -->
+                    <StackLayout Grid.Row="0" Grid.Column="0" Orientation="Horizontal" Spacing="8" HeightRequest="45" VerticalOptions="Center">
+                        <Label  FontSize="15" Text="Ini:" Margin="10,0,0,0" VerticalOptions="CenterAndExpand" MinimumWidthRequest="60" />
+                        <DatePicker  x:Name="dtp_INI" FontSize="14" Format="dd/MM/yyyy" TextColor="Black" HorizontalOptions="FillAndExpand"></DatePicker>
+                        <Label  FontSize="Medium" Text=" - " VerticalOptions="Center"/>
+                        <Label  FontSize="15" Text="Fim:" VerticalOptions="CenterAndExpand" MinimumWidthRequest="60" />
+                        <DatePicker  x:Name="dtp_FIM" FontSize="14" Format="dd/MM/yyyy" TextColor="Black" HorizontalOptions="FillAndExpand"></DatePicker>
+                        <!--<Button Text="Pesquisar" TextColor="#23118e" Clicked="Pesquisar" FontSize="Micro"/>-->
+                        <Button Text="Pesquisar" FontSize="12" BorderWidth="2" FontAttributes="Bold" CornerRadius="15" TextColor="Black" BorderColor="#B6B6B6" BackgroundColor="#EEEEEE" Scale="0.9" Clicked="Pesquisar" Margin="0,0,5,0" />
+                    </StackLayout>
+
+                    <!-- Repartir conteudo com cor -->
+                    <BoxView Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="7" BackgroundColor="Blue"/>
+                    <BoxView Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="8" BackgroundColor="Blue"/>
+                </Grid>
+
+                <!-- PEDIDOS-->
+
+                <StackLayout Orientation="Horizontal">
+                    <!--<Label Text="Pedidos" FontSize="Large" FontAttributes="Bold" TextColor="#23118e"/>-->
+                    <Image   WidthRequest="22" HeightRequest="22" HorizontalOptions="Start" VerticalOptions="Start" x:Name="radioButton" Source="radioBtn.png" Margin="10,0,0,0">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="radioButton_NaoEnviado_Clicked"></TapGestureRecognizer>
+                        </Image.GestureRecognizers>
+                    </Image>
+                    <Label Text="Não Enviados" FontAttributes="Bold" TextColor="#23118e">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="radioButton_NaoEnviado_Clicked"></TapGestureRecognizer>
+                        </Label.GestureRecognizers>
+                    </Label>
+
+                    <Image   WidthRequest="22" HeightRequest="22" HorizontalOptions="Start" VerticalOptions="Start" x:Name="radioButton2" Source="unRadioBtn.png" Margin="10,0,0,0">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="radioButton_Enviado_Clicked"></TapGestureRecognizer>
+                        </Image.GestureRecognizers>
+                    </Image>
+                    <Label Text="Enviados" FontAttributes="Bold" TextColor="#23118e">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="radioButton_Enviado_Clicked"></TapGestureRecognizer>
+                        </Label.GestureRecognizers>
+                    </Label>
+                </StackLayout>
+
+                <Grid Margin="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <!-- Linhas -->
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="1"/>
+                    </Grid.RowDefinitions>
+                    <BoxView Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" BackgroundColor="Red"/>
+                </Grid>
+
+                <ListView x:Name="myListView" HasUnevenRows="true" ItemSelected="OnItemSelected">
+
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <ViewCell>
+                                <StackLayout>
+                                    <Grid Margin="1">
+
+                                        <!-- Colunas -->
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <!-- Linhas -->
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="*"/>
+                                            <RowDefinition Height="*"/>
+                                            <RowDefinition Height="*"/>
+                                            <RowDefinition Height="1"/>
+                                        </Grid.RowDefinitions>
+
+                                        <StackLayout Grid.Row="0" Grid.Column="0" Orientation="Horizontal">
+                                            <!-- Código -->
+                                            <Grid Grid.Row="0" Grid.Column="0" ColumnSpacing="5">
+                                                <Label Text="Venda: " FontSize="Small" Grid.Row="0" Grid.Column="0"/>
+                                                <Label Text="{Binding codigo}" FontSize="Small" TextColor="Black" Margin="0" Grid.Row="0" Grid.Column="1"/>
+                                            </Grid>
+                                            <!-- Hora -->
+                                            <StackLayout Orientation="Horizontal" Spacing="15">
+                                                <Label Text="Emiss: " FontSize="Small"/>
+                                                <Label Text="{Binding emiss}" FontSize="Small" TextColor="Black" Margin="0"/>
+                                            </StackLayout>
+                                            <StackLayout Orientation="Horizontal" Spacing="10">
+                                                <Label Text="Status: " FontSize="Small" Margin="10,0,0,0"/>
+                                                <Label Text="{Binding status}" FontSize="Small" TextColor="Black" Margin="0,0,0,0"/>
+                                            </StackLayout>
+                                        </StackLayout>
+
+                                        <!-- Valor -->
+                                        <StackLayout Grid.Row="1" Grid.Column="0" Orientation="Horizontal" Spacing="12">
+                                            <Label Text="{Binding cliente_Cod}" FontSize="Small" />
+                                            <Label Text="{Binding razao_Social}" FontSize="Small" TextColor="Black" FontAttributes="Bold" Margin="0" LineBreakMode="TailTruncation"/>
+                                        </StackLayout>
+
+                                        <StackLayout Grid.Row="2" Grid.Column="0" Orientation="Horizontal">
+                                            <!-- Código -->
+                                            <Grid Grid.Row="0" Grid.Column="0" ColumnSpacing="5">
+                                                <Label Text="Tipo Venda: " FontSize="Small" Grid.Row="0" Grid.Column="0"/>
+                                                <Label Text="{Binding tipoVenda}" FontSize="Small" TextColor="Black" Margin="0" Grid.Row="0" Grid.Column="1"/>
+                                            </Grid>
+                                            <!-- Hora -->
+                                            <StackLayout Orientation="Horizontal" Spacing="5">
+                                                <Label Text="Vlr Venda: " FontSize="Small" />
+                                                <Label Text="{Binding vlr_Venda_Representacao}" FontSize="Small" TextColor="Black" Margin="0"/>
+                                            </StackLayout>
+                                        </StackLayout>
+
+                                        <!-- Repartir conteudo com cor -->
+                                        <BoxView Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3" BackgroundColor="Red"/>
+                                    </Grid>
+
+                                </StackLayout>
+                            </ViewCell>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </StackLayout>
+            <StackLayout VerticalOptions="EndAndExpand"  BackgroundColor="Black" Orientation="Horizontal">
+                <Label x:Name="lbl_Empresa" Text="" HorizontalTextAlignment="Start" FontAttributes="Bold" FontSize="13"  TextColor="White" HorizontalOptions="Start" VerticalTextAlignment="End" LineBreakMode="TailTruncation" />
+                <Label x:Name="lbl_version" HorizontalTextAlignment="End" VerticalTextAlignment="End" FontAttributes="Bold" FontSize="13" TextColor="White" HorizontalOptions="EndAndExpand" MinimumWidthRequest="30"/>
+            </StackLayout>
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

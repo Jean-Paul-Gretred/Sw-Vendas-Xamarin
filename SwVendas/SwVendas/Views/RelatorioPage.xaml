@@ -1,0 +1,125 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SwVendas.RelatorioPage"
+             Title="Relatórios"
+             >
+
+    <ContentPage.Content>
+        <StackLayout>
+            <!-- GRID DATEPICKER -->
+            <Grid Margin="2">
+                <!-- Colunas -->
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Linhas -->
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="1"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Código -->
+                <StackLayout Grid.Row="0" Grid.Column="0" Orientation="Horizontal" Spacing="10" HeightRequest="60" Margin="5,5,0,0" HorizontalOptions="CenterAndExpand" >
+                    <Label  FontSize="Small" Text="Inicio:" MinimumWidthRequest="50" />
+                    <DatePicker  x:Name="dtp_INI" FontSize="Small" Format="dd/MM/yyyy" TextColor="Black" ></DatePicker>
+                    <Label  FontSize="Medium" Text=" - " />
+                    <Label  FontSize="Small" Text="Fim:" MinimumWidthRequest="40" />
+                    <DatePicker  x:Name="dtp_FIM" FontSize="Small" Format="dd/MM/yyyy" TextColor="Black" ></DatePicker>
+                </StackLayout>
+
+                <!-- Repartir conteudo com cor -->
+                <BoxView Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="7" BackgroundColor="Blue"/>
+                <BoxView Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="8" BackgroundColor="Blue"/>
+            </Grid>
+
+            <!--<Button Text="Pesquisar" TextColor="#23118e" Clicked="BuscarPedidos"/>-->
+            <Button x:Name="btn_pesquisar" Text="Pesquisar" IsEnabled="{Binding IsDisabled}" BorderWidth="2" FontAttributes="Bold" CornerRadius="15" TextColor="Black" BorderColor="#B6B6B6" BackgroundColor="#EEEEEE" Clicked="BuscarPedidos"/>
+
+            <ActivityIndicator x:Name="actInd"
+                             IsRunning="{Binding IsLoading}"
+                             IsVisible="{Binding IsLoading}" Color="#23118e" Margin="0,20" Scale="1.4"/>
+
+            <Label x:Name="lbl_aguarde" FontSize="Medium" FontAttributes="Bold" Text="Aguarde..." HorizontalOptions="CenterAndExpand" TextColor="#23118e"/>
+
+            <Label x:Name="lbl_SemItem" FontSize="Medium" FontAttributes="Bold" Text="" IsVisible="False" HorizontalOptions="CenterAndExpand" TextColor="#23118e" Margin="20,40"/>
+
+            <ListView x:Name="ListaProdutos_API" HasUnevenRows="true" ItemSelected="OnItemSelected">
+
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <StackLayout>
+                                <Grid Margin="2">
+
+                                    <!-- Colunas -->
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="10"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Linhas -->
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="20"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="1"/>
+                                    </Grid.RowDefinitions>
+
+                                    <!-- Código -->
+                                    <StackLayout Grid.Row="0" Grid.Column="0" Orientation="Horizontal" Spacing="15">
+                                        <StackLayout Orientation="Horizontal">
+                                            <Label Text="Tipo Venda: " FontSize="Small" />
+                                            <Label Text="{Binding TV_COD}" FontSize="Small" TextColor="Black" Margin="0, 0, 0, 0"/>
+                                        </StackLayout>
+                                        <StackLayout Orientation="Horizontal">
+                                            <Label Text="Pedido: " FontSize="Small" />
+                                            <Label Text="{Binding PV_COD}" FontSize="Small" TextColor="Black" FontAttributes="Bold" Margin="0"/>
+                                        </StackLayout>
+                                    </StackLayout>
+
+                                    <StackLayout Grid.Row="1" Grid.Column="0" Orientation="Horizontal" Spacing="15">
+                                        <Label Text="Cliente: " FontSize="Small" />
+                                        <Label Text="{Binding CL_RAZ_SOCIAL}" FontSize="Small" TextColor="Black" FontAttributes="Bold" Margin="0"/>
+                                    </StackLayout>
+                                    <!-- Hora -->
+                                    <!--HorizontalOptions="End"-->
+                                    <StackLayout Grid.Row="2" Grid.Column="0" Orientation="Horizontal" Spacing="35">
+                                        <StackLayout Orientation="Horizontal">
+                                            <Label Text="Valor: " FontSize="Small" />
+                                            <Label Text="{Binding VALOR_PV_EXIBICAO}" FontSize="Small" TextColor="Black" Margin="0"/>
+                                        </StackLayout>
+                                        <StackLayout Orientation="Horizontal">
+                                            <Label Text="Status: " FontSize="Small" />
+                                            <Label Text="{Binding PV_STATUS}" FontSize="Small" TextColor="Black" Margin="0"/>
+                                        </StackLayout>
+                                    </StackLayout>
+
+                                    <StackLayout Grid.Row="3" Grid.Column="0" Orientation="Horizontal" Spacing="15">
+                                        <Label Text="PV Data: " FontSize="Small" />
+                                        <Label Text="{Binding PV_DATA}" FontSize="Small" TextColor="Black" FontAttributes="Bold" Margin="0"/>
+                                    </StackLayout>
+
+                                    <!-- Repartir conteudo com cor -->
+                                    <BoxView Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="4" BackgroundColor="Red"/>
+                                </Grid>
+
+                            </StackLayout>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+            <StackLayout Grid.Row="2" Orientation="Horizontal">
+                <Label Text="Total Vendas: " FontSize="15" Margin="10,0,0,0" />
+                <Label x:Name="lbl_Vlr_Total" FontSize="15" TextColor="Black" Margin="0, 0, 0, 0"/>
+            </StackLayout>
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

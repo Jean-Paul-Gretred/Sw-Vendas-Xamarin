@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:d="http://xamarin.com/schemas/2014/forms/design"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             x:Class="SwVendas.ObservacaoPage" AutomationProperties.IsInAccessibleTree="True" FlowDirection="LeftToRight" IsVisible="True" Opacity="1" BackgroundColor="#4C000000">
+    <ContentPage.Content>
+        <StackLayout Margin="5,18"
+                 Padding="0"
+                 HorizontalOptions="Center"
+                 VerticalOptions="Start"
+                 HeightRequest="300"
+                 WidthRequest="300"
+                 BackgroundColor="#23118e">
+            <Label Text="Observações"
+                VerticalOptions="StartAndExpand" 
+                HorizontalOptions="CenterAndExpand" FontSize="Large" TextColor="White" />
+
+            <Editor x:Name="txt_Obs" Placeholder="Digite a observação aqui" 
+                    Margin="2"
+                 HorizontalOptions="Center"
+                 VerticalOptions="StartAndExpand"
+                 HeightRequest="200"
+                 WidthRequest="250" 
+                    BackgroundColor="White"/>
+            <StackLayout Orientation="Horizontal" HorizontalOptions="CenterAndExpand">
+                <!--<Button Text="Salvar" Scale="0.7" Clicked="Salvar"/>-->
+                <Button Text="Salvar" BorderWidth="2" FontAttributes="Bold" CornerRadius="15" TextColor="Black" BorderColor="#B6B6B6" BackgroundColor="#EEEEEE" Scale="0.7" Clicked="Salvar"/>
+                <!--<Button Text="Cancelar" Scale="0.7" Clicked="Cancelar"/>-->
+                <Button Text="Cancelar" BorderWidth="2" FontAttributes="Bold" CornerRadius="15" TextColor="Black" BorderColor="#B6B6B6" BackgroundColor="#EEEEEE" Scale="0.7" Clicked="Cancelar"/>
+            </StackLayout>
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

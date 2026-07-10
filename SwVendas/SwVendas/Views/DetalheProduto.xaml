@@ -1,0 +1,131 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SwVendas.DetalheProduto">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem x:Name="UltPedidos" Order="Primary" IconImageSource="report.png" Clicked="UltPedidos_Clicked"/>
+        <ToolbarItem x:Name="Compartilhar" Order="Primary" IconImageSource="compartilhar.png" Clicked="Compartilhar_Clicked"/>
+    </ContentPage.ToolbarItems>
+    <ContentPage.Content>
+        <ScrollView HorizontalOptions="FillAndExpand">
+            <StackLayout HorizontalOptions="FillAndExpand" VerticalOptions="Center"  Margin="10">
+
+                <StackLayout Orientation="Vertical" HorizontalOptions="Center" VerticalOptions="Start"   >
+                    <CarouselView x:Name="CarouselView1" ItemsSource="{Binding Imagens}" WidthRequest="200" HeightRequest="200" IndicatorView="IndicatorView" PositionChanged="CarouselView1_PositionChanged" >
+                        <CarouselView.ItemTemplate>
+                            <DataTemplate>
+                                <Image Source="{Binding Imagem1}" Aspect="AspectFit" >
+                                    <Image.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnImageTapped" NumberOfTapsRequired="1" />
+                                    </Image.GestureRecognizers>
+                                </Image>
+                            </DataTemplate>
+                        </CarouselView.ItemTemplate>
+                    </CarouselView>
+                    <IndicatorView x:Name="IndicatorView"  IndicatorColor="DarkGray" SelectedIndicatorColor="Gray" IndicatorSize="10" VerticalOptions="Center" HorizontalOptions="CenterAndExpand" Margin="3,0,3,0" />
+                </StackLayout>
+                
+                <StackLayout HorizontalOptions="CenterAndExpand" Spacing="2">
+                    <StackLayout Orientation="Horizontal" Spacing="10" HorizontalOptions="FillAndExpand">
+                        <Label x:Name="lbl_prCod" Text="{Binding codigo_produto}" FontSize="Small" FontAttributes="Bold"  MinimumWidthRequest="80" VerticalOptions="Center"/>
+                        <Label Text="{Binding descricao_produto}" FontSize="Small" FontAttributes="Bold"   VerticalOptions="Center" />
+                    </StackLayout>
+
+
+                    <StackLayout Orientation="Horizontal" Spacing="10">
+                        <Grid Grid.Column="0">
+                            <Label Text="Preço Unit: " FontSize="Small"  Grid.Column="0"/>
+                            <Label x:Name="lbl_vlrUnit"  Text="{Binding valor_exibicao}" FontSize="Small" FontAttributes="Bold"  Grid.Column="1"/>
+
+                        </Grid>
+                    </StackLayout>
+                    <StackLayout x:Name="stk_PrecoRepo" IsVisible="false" Orientation="Horizontal" Spacing="10">
+                        <Grid Grid.Column="0">
+                            <Label Text="Preço Repo.: " FontSize="Small"  Grid.Column="0"/>
+                            <Label x:Name="lbl_vlrRepo" Text="{Binding valor_reposicao}"   FontSize="Small" FontAttributes="Bold"  Grid.Column="1"/>
+
+                        </Grid>
+                    </StackLayout>
+
+                    <StackLayout Orientation="Horizontal" IsVisible="{Binding PromocaoValida}">
+                        <Label Text="Preço Promocional:"  FontSize="Small" FontAttributes="Bold" Grid.Column="0"/>
+                        <Label Text="{Binding preco_promocional}"  FontSize="Small" FontAttributes="Bold" />
+                    </StackLayout>
+
+                    <!--<StackLayout Orientation="Horizontal" IsVisible="{Binding PromocaoValida}">
+                        <Label Text="Data promoção: "  FontSize="Small" FontAttributes="Bold" Grid.Column="0"/>
+                        <Label Text="{Binding data_promocao}" TextColor="red" FontSize="Small" FontAttributes="Bold"  />
+                    </StackLayout>-->
+                    <StackLayout Orientation="Horizontal">
+                        <Label Text="Grupo Prod.:" FontSize="Small"  Grid.Column="0"/>
+                        <Label x:Name="lbl_gp" Text="" FontSize="Small" FontAttributes="Bold" />
+                    </StackLayout>
+
+                    <StackLayout Orientation="Horizontal">
+                        <Label Text="Marca:" FontSize="Small"  Grid.Column="0"/>
+                        <Label x:Name="lbl_marca" Text="{Binding pr_cod_for}" FontSize="Small" FontAttributes="Bold" />
+                    </StackLayout>
+                    <StackLayout Orientation="Horizontal">
+                        <Label Text="Referência:" FontSize="Small"  Grid.Column="0"/>
+                        <Label x:Name="lbl_referencia" Text="{Binding pr_mod_for}" FontSize="Small" FontAttributes="Bold" />
+                    </StackLayout>
+
+                    <StackLayout Orientation="Horizontal">
+                        <Label Text="Código de barra: " FontSize="Small"  Grid.Column="0"/>
+                        <Label x:Name="lbl_Codbar" Text="{Binding codigo_barra}" FontSize="Small" FontAttributes="Bold" />
+                    </StackLayout>
+
+
+                    <StackLayout Orientation="Horizontal">
+                        <Label Text="Un:" FontSize="Small" />
+                        <Label x:Name="lbl_unCod" Text="{Binding unidade_produto}" FontSize="Small" FontAttributes="Bold" />
+                    </StackLayout>
+                    <StackLayout Orientation="Horizontal">
+                        <Label Text="Embalagem master:" FontSize="Small" />
+                        <Label x:Name="lbl_emb" Text="{Binding qtd_embalagem}" FontSize="Small" FontAttributes="Bold" />
+                    </StackLayout>
+                    <StackLayout Orientation="Horizontal">
+                        <Label Text="Est:" FontSize="Small"  TextColor="Black"/>
+                        <Label x:Name="lbl_qtdEstoque" Text="{Binding qtd_estoque}" FontSize="Small" FontAttributes="Bold"  TextColor="Black"/>
+
+                    </StackLayout>
+                    <StackLayout Orientation="Horizontal">
+                        <Label Text="Atualizado em:" FontSize="Small"  TextColor="Black"/>
+                        <Label x:Name="lbl_DataEstoque" Text="" FontSize="Small" FontAttributes="Bold"  TextColor="Black"/>
+                    </StackLayout>
+
+
+                    <StackLayout Orientation="Horizontal">
+                        <Label x:Name="lbl_aguarde" Margin="0,5" FontSize="Small" FontAttributes="Bold" Text="Atualizando Estoque..."  VerticalTextAlignment="Center" VerticalOptions="Center" TextColor="Black"/>
+                        <ActivityIndicator x:Name="actInd"
+                             IsRunning="{Binding IsLoading}"
+                             IsVisible="{Binding IsLoading}" 
+                             Color="Black" Margin="0" Scale="0.4" />
+                    </StackLayout>
+
+
+                    <StackLayout Orientation="Vertical" Spacing="0">
+                        <StackLayout Orientation="Horizontal" Spacing="2">
+                            <Grid x:Name="grd_dscQtd">
+                                <Label x:Name="lbl_desc" Text="Desc:" FontSize="Small"  Grid.Column="0" WidthRequest="-1" Grid.Row="0" VerticalOptions="Center"/>
+                                <Entry x:Name="entr_Desc" Text="{Binding perc_desc}" FontSize="Small" FontAttributes="Bold" Grid.Column="1" WidthRequest="50" HorizontalTextAlignment="Center" Grid.Row="0" VerticalOptions="Center" Keyboard="Numeric" />
+
+                                <Label x:Name="lbl_qtde" Text="Qtde:" FontSize="Small"  Grid.Column="2" WidthRequest="-1" Grid.Row="0" VerticalOptions="Center"/>
+                                <Entry x:Name="entr_Qtd" Text="{Binding qtd_pedida}" FontSize="Small" FontAttributes="Bold" Grid.Column="3" WidthRequest="50" HorizontalTextAlignment="Center" Grid.Row="0" VerticalOptions="Center" Keyboard="Numeric"  IsSpellCheckEnabled="False" IsTextPredictionEnabled="False"/>
+                            </Grid>
+                            <Button x:Name="addButton" Text="Adicionar" BorderWidth="2" FontAttributes="Bold" CornerRadius="15" TextColor="Black" FontSize="Small" BorderColor="#B6B6B6" BackgroundColor="#EEEEEE" Scale="0.7" WidthRequest="130" Grid.Row="0" Grid.Column="4" Clicked="Add_Alterar_Item"/>
+
+                        </StackLayout>
+                        <StackLayout Orientation="Horizontal" Spacing="2">
+                            <Label x:Name="lbl_Npreco" Text="Novo Preço:" FontSize="Small"   VerticalOptions="Center"/>
+                            <Entry x:Name="entr_Npreco" Text="" FontSize="Small" FontAttributes="Bold"  WidthRequest="90" HorizontalTextAlignment="Center"  VerticalOptions="Center" Keyboard="Numeric" />
+                        </StackLayout>
+                    </StackLayout>
+                    <Button x:Name="voltarButton" Text="Cancelar" BorderWidth="2" FontAttributes="Bold" CornerRadius="15" TextColor="Black" FontSize="Small" BorderColor="#B6B6B6" BackgroundColor="#EEEEEE" Scale="0.8" Clicked="OnDismissButtonClicked"/>
+                    <Button x:Name="btnDeletar" Text="Deletar" BorderWidth="2" FontAttributes="Bold" CornerRadius="15" TextColor="Black" FontSize="Small" BorderColor="#B6B6B6" BackgroundColor="#EEEEEE" Scale="0.8" Clicked="DeletarItem"/>
+
+                </StackLayout>
+            </StackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

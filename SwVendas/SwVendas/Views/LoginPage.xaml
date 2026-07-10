@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Login"
+             Padding="10, 0"
+             xmlns:local="clr-namespace:SwVendas"
+             x:Class="SwVendas.LoginPage">
+
+        <StackLayout>
+        <StackLayout Margin="20">
+            <Image x:Name="MenuOpcoes" WidthRequest="35" HeightRequest="35" HorizontalOptions="End" VerticalOptions="Start" Source="options.png" Margin="15,10,5,5">
+                <Image.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="EntrarOpcoes"></TapGestureRecognizer>
+                </Image.GestureRecognizers>
+            </Image>
+        </StackLayout>
+
+        <StackLayout VerticalOptions="CenterAndExpand">
+
+            <Label Text="SwVendas - Logon de acesso"
+               FontSize="20"
+               FontAttributes="Bold"
+               HorizontalOptions="CenterAndExpand"      
+         />
+
+            <Entry Text="Sw"
+               x:Name="Entry_NomeUsuario"
+               Placeholder="Usuário"
+               VerticalOptions="CenterAndExpand"
+                   IsVisible="false"
+         />
+
+            
+
+            <Entry Text="{Binding cod_Ve_FIXO}"
+               x:Name="Entry_CodVe"
+               Placeholder="Código do Vendedor"
+               VerticalOptions="CenterAndExpand"
+         />
+            
+            <StackLayout Orientation="Horizontal" HorizontalOptions="FillAndExpand">
+                <StackLayout Orientation="Horizontal" HorizontalOptions="FillAndExpand">
+                    <Entry 
+           x:Name="Entry_Senha"
+           Placeholder="Senha"
+           IsPassword="True"
+           HorizontalOptions="FillAndExpand"
+               />
+                </StackLayout>
+
+                <StackLayout Orientation="Horizontal" HorizontalOptions="End">
+                    <Image x:Name="imagemVisibilidade" WidthRequest="35" HeightRequest="35" Source="invisible.jpg" Margin="5">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="MudarVisibilidade"></TapGestureRecognizer>
+                        </Image.GestureRecognizers>
+                    </Image>
+                </StackLayout>
+            </StackLayout>
+            <StackLayout>
+                <!--<Button x:Name="Btn_Signin" Text="Login" Font="Large" BorderWidth="2" Padding="10" Clicked="Entrar" CornerRadius="15" BorderColor="DarkGray" VerticalOptions="CenterAndExpand"/>-->
+                <Button x:Name="Btn_Signin" Text="Login" Font="Large" BorderWidth="2" Padding="10" FontAttributes="Bold" CornerRadius="15" TextColor="Black" BorderColor="#B6B6B6" BackgroundColor="#EEEEEE" Clicked="Entrar" VerticalOptions="CenterAndExpand"/>
+
+               
+
+            </StackLayout>
+            <!--<StackLayout>
+                --><!--<Button x:Name="Btn_Signin" Text="Login" Font="Large" BorderWidth="2" Padding="10" Clicked="Entrar" CornerRadius="15" BorderColor="DarkGray" VerticalOptions="CenterAndExpand"/>--><!--
+                <Button x:Name="Btn_Signinteste" Text="Loginteste" Font="Large" BorderWidth="2" Padding="10" FontAttributes="Bold" CornerRadius="15" TextColor="Black" BorderColor="#B6B6B6" BackgroundColor="#EEEEEE" Clicked="Btn_Signinteste_Clicked" VerticalOptions="CenterAndExpand"/>
+
+
+
+            </StackLayout>-->
+        
+    </StackLayout>
+    </StackLayout>
+</ContentPage>

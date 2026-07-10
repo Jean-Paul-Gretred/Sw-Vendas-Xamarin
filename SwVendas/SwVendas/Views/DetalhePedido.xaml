@@ -1,0 +1,63 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SwVendas.DetalhePedido">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Name="BaixarRelatorio" Order="Primary" Icon="send.png" Clicked="BaixarRelatorio_Clicked"/>
+        <ToolbarItem Name="EnviarEmail" Order="Primary" Icon="mail.png" Clicked="EnviarRelatorio_Clicked"/>
+    </ContentPage.ToolbarItems>
+
+    <ContentPage.Content>
+        <StackLayout>
+            <StackLayout Orientation="Vertical" VerticalOptions="Start">
+                <Label x:Name="lbl_statusT" HorizontalTextAlignment="Center" FontAttributes="Bold" FontSize="Small" Margin="5,0" HorizontalOptions="Center"/>
+            </StackLayout>
+            <StackLayout HorizontalOptions="Center" VerticalOptions="End" WidthRequest="310" Margin="5,5,5,5">
+                <!--<StackLayout Orientation="Horizontal"  HorizontalOptions="Center" VerticalOptions="Center" HeightRequest="120" WidthRequest="120">
+                <Image Source="{Binding Imagem}"></Image>
+            </StackLayout>-->
+                <StackLayout Orientation="Horizontal" HorizontalOptions="Center">
+                    <Label Text="{Binding Status}" FontSize="Small" FontAttributes="Bold" />
+                </StackLayout>
+                <StackLayout Orientation="Horizontal">
+                    <Label Text="Tipo Venda:" FontSize="Small" HorizontalOptions="FillAndExpand" />
+                    <Label Text="{Binding tipoVenda}" FontSize="Small" FontAttributes="Bold" />
+                </StackLayout>
+                <StackLayout Orientation="Horizontal">
+                    <Label Text="Código:" FontSize="Small" HorizontalOptions="FillAndExpand" />
+                    <Label x:Name="lbl_PV_COD" Text="{Binding codigo}" FontSize="Small" FontAttributes="Bold" />
+                </StackLayout>
+                <StackLayout Orientation="Horizontal">
+                    <Label Text="Emissão:" FontSize="Small" HorizontalOptions="FillAndExpand" />
+                    <Label x:Name="lbl_dataEmiss" Text="{Binding emiss}" FontSize="Small" FontAttributes="Bold" />
+                </StackLayout>
+                <StackLayout Orientation="Horizontal">
+                    <Label Text="Cód. Cliente:" FontSize="Small" HorizontalOptions="FillAndExpand" />
+                    <Label Text="{Binding cliente_Cod}" FontSize="Small" FontAttributes="Bold"/>
+                </StackLayout>
+                <StackLayout Orientation="Horizontal">
+                    <Label Text="Raz. Social:" FontSize="Small" HorizontalOptions="StartAndExpand" MinimumWidthRequest="200" />
+                    <Label Text="{Binding razao_Social}" FontSize="Small" FontAttributes="Bold" LineBreakMode="NoWrap" />
+                </StackLayout>
+                <StackLayout Orientation="Horizontal">
+                    <Label Text="Valor Venda:" FontSize="Small" HorizontalOptions="FillAndExpand" />
+                    <Label x:Name="txt_valorTotal" Text="{Binding vlr_Venda_Representacao}" FontSize="Small" FontAttributes="Bold" />
+                </StackLayout>
+                <StackLayout Orientation="Horizontal">
+                    <Label Text="Cód Ped Servidor:" FontSize="Small" HorizontalOptions="FillAndExpand" />
+                    <Label x:Name="lbl_cod_serv" Text="{Binding cod_Ped_Serv}" FontSize="Small" FontAttributes="Bold" />
+                </StackLayout>
+
+                <!--<Button x:Name="btn_Enviar" Text="Enviar" Clicked="OnEnviarButtonClicked" ScaleX="0.7" ScaleY="0.7"/>-->
+                <Button x:Name="btn_Enviar" Text="Enviar" BorderWidth="2" FontAttributes="Bold" CornerRadius="15" TextColor="Black" BorderColor="#B6B6B6" BackgroundColor="#EEEEEE" Scale="0.7" Clicked="OnEnviarButtonClicked"/>
+                <!--<Button x:Name="btn_Voltar" Text="Voltar" Clicked="OnDismissButtonClicked" ScaleX="0.7" ScaleY="0.7"/>-->
+                <Button x:Name="btn_Voltar" Text="Voltar" BorderWidth="2" FontAttributes="Bold" CornerRadius="15" TextColor="Black" BorderColor="#B6B6B6" BackgroundColor="#EEEEEE" Scale="0.7" Clicked="OnDismissButtonClicked"/>
+                <!--<Button x:Name="btn_Editar" Text="Editar" Clicked="EditarPedido"  ScaleX="0.7" ScaleY="0.7"/>-->
+                <Button x:Name="btn_Editar" Text="Editar" BorderWidth="2" FontAttributes="Bold" CornerRadius="15" TextColor="Black" BorderColor="#B6B6B6" BackgroundColor="#EEEEEE" Scale="0.7" Clicked="EditarPedido"/>
+                <!--<Button x:Name="btn_Deletar" Text="Deletar" Clicked="Btn_Deletar_Clicked"  ScaleX="0.7" ScaleY="0.7"/>-->
+                <Button x:Name="btn_Deletar" Text="Deletar" BorderWidth="2" FontAttributes="Bold" CornerRadius="15" TextColor="Black" BorderColor="#B6B6B6" BackgroundColor="#EEEEEE" Scale="0.7" Clicked="Btn_Deletar_Clicked"/>
+            </StackLayout>
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

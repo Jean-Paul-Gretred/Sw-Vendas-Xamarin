@@ -1,0 +1,145 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SwVendas.Views.ProdutoVendidoFornecedorFV">
+    <ContentPage.Content>
+
+        <StackLayout>
+            <StackLayout Orientation="Vertical" Spacing="0" Margin="1">
+            <StackLayout Orientation="Horizontal" Spacing="0" Margin="10" HorizontalOptions="StartAndExpand" VerticalOptions="CenterAndExpand" >
+                <Label Text="Produto_Vendido_Fornecedor" TextColor="Black" FontAttributes="Bold"/>
+            </StackLayout>
+            <StackLayout Orientation="Horizontal" HorizontalOptions="CenterAndExpand" Margin="10">
+                <StackLayout Orientation="Vertical" Spacing="0" Margin="0">
+                    <Label Text="Fornecedor:"/>
+                    <Entry x:Name="Entry_CodFor" Keyboard="Numeric"/>
+                </StackLayout>
+                <StackLayout Orientation="Vertical" Spacing="0" Margin="0">
+                    <Label Text="Ini:"/>
+                    <DatePicker x:Name="dt_ini" FontSize="Small" Format="dd/MM/yyyy" TextColor="Black"/>
+                </StackLayout>
+                <StackLayout Orientation="Vertical" Spacing="0" Margin="0">
+                    <Label Text="Fim:"/>
+                    <DatePicker x:Name="dt_fim" FontSize="Small" Format="dd/MM/yyyy" TextColor="Black"/>
+                </StackLayout>
+                <Button Text="Buscar" CornerRadius="15" TextColor="Black" BorderColor="#B6B6B6" BackgroundColor="#EEEEEE" Scale="0.75" Clicked="Button_Clicked"/>
+            </StackLayout>
+            </StackLayout>
+            <StackLayout x:Name="stk_grid" IsVisible="false">
+                <StackLayout Orientation="Horizontal" HorizontalOptions="StartAndExpand" Spacing="1" Margin="2">
+                    <Label Text="TotalQtd: " FontSize="Small" TextColor="Black" Margin="5,0,0,0"/>
+                    <Label x:Name="lbl_totalQtd" Text=" " FontSize="Small" TextColor="Black"/>
+                    <Label Text="Total: " FontSize="Small" TextColor="Black" Margin="10,0,0,0"/>
+                    <Label x:Name="lbl_total" Text=" " FontSize="Small" TextColor="Black"/>
+
+                </StackLayout>
+                <ScrollView  Orientation="Horizontal" HorizontalOptions="FillAndExpand">
+                    <Grid  MinimumWidthRequest="758" RowSpacing="0" HorizontalOptions="FillAndExpand">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <!-- Cabeçalho fixo -->
+                            <RowDefinition Height="*" />
+                            <!-- ListView com rolagem -->
+                        </Grid.RowDefinitions>
+
+                        <Grid BackgroundColor="Gray" Grid.Row="0" >
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="70" />
+                                <ColumnDefinition Width="1" />
+                                <ColumnDefinition Width="70" />
+                                <ColumnDefinition Width="1" />
+                                <ColumnDefinition Width="110" />
+                                <ColumnDefinition Width="1" />
+                                <ColumnDefinition Width="110" />
+                                <ColumnDefinition Width="1" />
+                                <ColumnDefinition Width="70" />
+                                <ColumnDefinition Width="1" />
+                                <ColumnDefinition Width="110" />
+                                <ColumnDefinition Width="1" />
+                                <ColumnDefinition Width="130" />
+                                <ColumnDefinition Width="1" />
+
+                                <!-- Adicione mais colunas para cada propriedade da classe -->
+                            </Grid.ColumnDefinitions>
+                            <Label Grid.Column="0" Text="Código" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="CenterAndExpand"/>
+                            <Label Grid.Column="2" Text="Unidade" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="CenterAndExpand"/>
+                            <Label Grid.Column="4" Text="Produto" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="CenterAndExpand"/>
+                            <Label Grid.Column="6" Text="Sub.Grupo" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="CenterAndExpand"/>
+                            <Label Grid.Column="8" Text="Quantidade" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="CenterAndExpand"/>
+                            <Label Grid.Column="10" Text="Média" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="CenterAndExpand"/>
+                            <Label Grid.Column="12" Text="Valor" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="CenterAndExpand"/>
+
+
+                            <!-- Adicione labels adicionais para cada propriedade da classe -->
+
+                            <!-- Separadores-->
+                            <BoxView Grid.Column="1" BackgroundColor="Black" WidthRequest="1" />
+                            <BoxView Grid.Column="3" BackgroundColor="Black" WidthRequest="1" />
+                            <BoxView Grid.Column="5" BackgroundColor="Black" WidthRequest="1" />
+                            <BoxView Grid.Column="7" BackgroundColor="Black" WidthRequest="1" />
+                            <BoxView Grid.Column="9" BackgroundColor="Black" WidthRequest="1" />
+                            <BoxView Grid.Column="11" BackgroundColor="Black" WidthRequest="1" />
+                            <BoxView Grid.Column="13" BackgroundColor="Black" WidthRequest="1" />
+
+
+
+                        </Grid>
+                        <ScrollView x:Name="scroll" Orientation="Vertical" HorizontalOptions="FillAndExpand" Grid.Row="1">
+                            <!--<ListView x:Name="listView" HasUnevenRows="True" SeparatorVisibility="Default" SeparatorColor="Black" >
+                            <ListView.ItemTemplate>
+                            <DataTemplate >-->
+                            <TableView x:Name="MinhaTableView" HasUnevenRows="True"  Intent="Settings">
+                                <TableRoot>
+                                    <TableSection >
+                                        <!--<ViewCell>
+                                        
+                                    <Grid >
+                                        <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="100" />
+                                                <ColumnDefinition Width="1" />
+                                                <ColumnDefinition Width="60" />
+                                                <ColumnDefinition Width="1" />
+                                                <ColumnDefinition Width="80" />
+                                                <ColumnDefinition Width="1" />
+                                                <ColumnDefinition Width="60" />
+                                                <ColumnDefinition Width="1" />
+                                                <ColumnDefinition Width="80" />
+                                                <ColumnDefinition Width="1" />
+                                                <ColumnDefinition Width="80" />
+                                                <ColumnDefinition Width="1" />
+                                                
+                                        </Grid.ColumnDefinitions>
+                                        <Label Grid.Column="0" Text="{Binding VA_DATA_Convertido}" HorizontalOptions="Center" VerticalOptions="CenterAndExpand" FontAttributes="Bold" />
+                                        <Label Grid.Column="2" Text="{Binding Venda_Convertido}" HorizontalOptions="Center" VerticalOptions="CenterAndExpand" FontAttributes="Bold"/>
+                                        <Label Grid.Column="4" Text="{Binding Peso_S_Convertido}" HorizontalOptions="Center" VerticalOptions="CenterAndExpand" FontAttributes="Bold"/>
+                                        <Label Grid.Column="6" Text="{Binding Cod_Dev_Convertido}" HorizontalOptions="Center" VerticalOptions="CenterAndExpand" FontAttributes="Bold"/>
+                                        <Label Grid.Column="8" Text="{Binding Peso_E_Convertido}" HorizontalOptions="Center" VerticalOptions="CenterAndExpand" FontAttributes="Bold"/>
+                                        <Label Grid.Column="10" Text="{Binding Saldo_Convertido}" HorizontalOptions="Center" VerticalOptions="CenterAndExpand" FontAttributes="Bold"/>
+                                        
+                                        
+                                            <BoxView Grid.Column="1" BackgroundColor="Black" WidthRequest="1" />
+                                            <BoxView Grid.Column="3" BackgroundColor="Black" WidthRequest="1" />
+                                            <BoxView Grid.Column="5" BackgroundColor="Black" WidthRequest="1" />
+                                            <BoxView Grid.Column="7" BackgroundColor="Black" WidthRequest="1" />
+                                            <BoxView Grid.Column="9" BackgroundColor="Black" WidthRequest="1" />
+                                            <BoxView Grid.Column="11" BackgroundColor="Black" WidthRequest="1" />
+                                            
+                                        </Grid>
+                                        
+                                    </ViewCell>-->
+                                    </TableSection>
+                                </TableRoot>
+                            </TableView>
+                            <!--</DataTemplate>
+
+                        </ListView.ItemTemplate>
+
+                    </ListView>-->
+                        </ScrollView>
+
+                    </Grid>
+                </ScrollView>
+            </StackLayout>
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

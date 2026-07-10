@@ -1,0 +1,94 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SwVendas.TransportarPage"
+             Title="Transportar Dados"
+             >
+
+    <ContentPage.Content>
+        <ScrollView>
+        <StackLayout HorizontalOptions="FillAndExpand" VerticalOptions="CenterAndExpand" Margin="10" >
+            <!-- GRID DATEPICKER -->
+            <Grid Margin="2" HorizontalOptions="FillAndExpand">
+                <!-- Colunas -->
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Linhas -->
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="1"/>
+                </Grid.RowDefinitions>
+            </Grid>
+
+            <Label x:Name="lbl_status" Text="Status" HorizontalOptions="Center" TextColor="Black" FontAttributes="Bold" FontSize="Large"></Label>
+            <Label Text=""></Label>
+            <StackLayout Spacing="10" HorizontalOptions="FillAndExpand">
+            <Label x:Name="lbl_Extra" Text="Cond. Pagamento" FontSize="Medium"></Label>
+                    <Label x:Name="lbl_SttExtra" Text=" 0%" FontSize="Large" LineBreakMode="NoWrap"></Label>
+
+                <Label x:Name="lbl_clts" Text="Clientes" FontSize="Medium"></Label>
+                    <Label x:Name="lbl_SttCL" Text=" 0%" FontSize="Large" LineBreakMode="NoWrap"></Label>
+
+                <Label x:Name="lbl_prdt" Text="Produtos" FontSize="Medium"></Label>
+                    <Label x:Name="lbl_SttPR" Text=" 0%" FontSize="Large" LineBreakMode="NoWrap"></Label>
+
+                <Label x:Name="lbl_CC" Text="Contatos de clientes" FontSize="Medium"></Label>
+                    <Label x:Name="lbl_SttCC" Text=" 0%" FontSize="Large" LineBreakMode="NoWrap"></Label>
+
+                <Label x:Name="lbl_GP" Text="Grupos Produtos" FontSize="Medium"></Label>
+                    <Label x:Name="lbl_SttGP" Text=" 0%" FontSize="Large" LineBreakMode="NoWrap"></Label>
+
+                <Label x:Name="lbl_EC" Text="Endereços de clientes" FontSize="Medium"></Label>
+                    <Label x:Name="lbl_SttEC" Text=" 0%" FontSize="Large" LineBreakMode="NoWrap"></Label>
+            </StackLayout>
+            <!--<Button x:Name="btnTransporte" Text="Transportar Dados" TextColor="#23118e" Clicked="Transportar"/>-->
+            <Button x:Name="btnTransporte" Text="Transportar Dados" BorderWidth="2" FontAttributes="Bold" CornerRadius="15" TextColor="Black" BorderColor="#B6B6B6" BackgroundColor="#EEEEEE" Clicked="Transportar"/>
+            
+            <Label x:Name="lbl_MsgOculta" Text="" FontSize="Small" />
+            <!--AREA DOWNLOAD FOTOS-->
+            <Grid Margin = "0,10">
+                <!-- Linhas -->
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="1"/>
+                </Grid.RowDefinitions>
+                <BoxView Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="7" BackgroundColor="Red"/>
+            </Grid>
+            <Button x:Name="btn_AtualizarEstoque" Text="Atualizar estoque completo" Clicked="Btn_AtualizarEstoque_Clicked" CornerRadius="15" HorizontalOptions="FillAndExpand"  TextColor="White" BackgroundColor="#1e1e1f"  VerticalOptions="CenterAndExpand" />
+            <StackLayout Orientation="Horizontal" x:Name="stkl_carregando" IsVisible="False" HorizontalOptions="CenterAndExpand">
+                <Label x:Name="lbl_aguarde" Margin="0,5" FontSize="Medium" FontAttributes="Bold" Text="Atualizando Estoque..." HorizontalOptions="Start" VerticalTextAlignment="Center" VerticalOptions="Center" TextColor="Black"/>
+                <ActivityIndicator x:Name="actInd"
+                             IsRunning="{Binding IsLoading}"
+                             IsVisible="{Binding IsLoading}" 
+                             Color="Black" Margin="0" Scale="0.6" HorizontalOptions="End"/>
+            </StackLayout>
+
+            <BoxView BackgroundColor="Red" HeightRequest="1" />
+            <StackLayout Orientation="Horizontal"  Margin="5">
+                <!--<Label Text="Baixar Fotos" FontAttributes="Bold" FontSize="Small" HorizontalOptions="Start" Margin="10,10,0,0" VerticalOptions="Center" />-->
+                <Button x:Name="btn_baixar_fotos" Text="Baixar Fotos" HorizontalOptions="CenterAndExpand"  BorderWidth="2" FontAttributes="Bold" CornerRadius="15" TextColor="Black" BorderColor="#B6B6B6" BackgroundColor="#EEEEEE" Clicked="BaixarFotos"/>
+                <Image  Scale="0.7" WidthRequest="35" HeightRequest="35" HorizontalOptions="End" VerticalOptions="Center" x:Name="info_DownloadFotos_Button" Source="infooutline.png" Margin="10,0,20,0">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="Info_DownloadFotos"></TapGestureRecognizer>
+                    </Image.GestureRecognizers>
+                </Image>
+            </StackLayout>
+            <StackLayout x:Name="stk_infoDownload" IsVisible="false" Spacing="0" Padding="0" Margin="0">
+            <StackLayout Orientation="Horizontal"  VerticalOptions="CenterAndExpand" WidthRequest="300" Margin="5,0,5,0" Padding="0">
+                <Label x:Name="lbl_statusDownloadFoto" Text="--" FontAttributes="Bold" WidthRequest="300" TextColor="Black" FontSize="Small" HorizontalOptions="StartAndExpand" VerticalOptions="Center" />
+            </StackLayout>
+            <ProgressBar x:Name="downloadProgressBar"
+             Progress="0"
+             HorizontalOptions="FillAndExpand" 
+             VerticalOptions="CenterAndExpand"
+             Margin="5,0,5,0"
+             HeightRequest="10"
+             />
+            </StackLayout>
+        </StackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>
